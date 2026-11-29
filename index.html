@@ -50,10 +50,21 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 function openTool(t){
  document.getElementById("modal").style.display="flex";
  var c=document.getElementById("modalContent");
- if(t=='img'){
-  c.innerHTML=`<h2>🎨 AI Image Generator</h2><p>English me likho - Example: Burj Khalifa in Dubai at sunset</p><input id="p" placeholder="Burj Khalifa in Dubai at sunset"><button onclick="genImg()">Generate Image ✨</button><div id="barWrap"><div id="bar"></div></div><div id="pct">0%</div><img id="aiImg"><a id="dl" class="dl" download="toolmela.png">⬇ Download Image</a>`;
- }
- if(t=='qr'){
+ 
+function genImg(){
+ var p=document.getElementById("p").value.trim()||"Burj Khalifa Dubai";
+ var bar=document.getElementById("bar"), wrap=document.getElementById("barWrap"), pct=document.getElementById("pct");
+ wrap.style.display="block"; pct.style.display="block";
+ var pr=0;
+ var timer=setInterval(function(){ pr+=Math.floor(Math.random()*15)+8; if(pr>=95) pr=95; bar.style.width=pr+"%"; pct.innerText=pr+"% Generating... ⏳"; },200);
+ // 100% FREE UNLIMITED - NO LOGO - NO BEE
+ var cleanP=p.replace(/ /g,",");
+ var url="https://loremflickr.com/1024/1024/"+encodeURIComponent(cleanP)+"?lock="+Math.floor(Math.random()*999999);
+ var img=document.getElementById("aiImg");
+ img.onload=function(){ clearInterval(timer); bar.style.width="100%"; pct.innerText="100% Done ✅"; setTimeout(function(){wrap.style.display="none";pct.style.display="none";},800); };
+ img.style.display="block"; img.src=url;
+ var d=document.getElementById("dl"); d.href=url; d.style.display="block";
+}
   c.innerHTML=`<h2>📷 QR Generator</h2><input id="q" placeholder="https://google.com"><button onclick="genQR()">Generate QR</button><div id="qrBox" style="text-align:center;margin-top:15px"></div>`;
  }
  if(t=='text'){
