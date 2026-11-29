@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolMela - All Free AI Tools</title>
+<meta name="description" content="ToolMela - Free AI Image Generator, Background Remover, QR Generator & More. No Login, No Limit.">
+<meta property="og:title" content="ToolMela - All Free AI Tools">
+<meta property="og:description" content="Free AI Tools - Generate Images, Remove Background, Make QR & More">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎪</text></svg>">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial}body{margin:0;background:#0f0f1a;color:#fff}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#ff006e,#8338ec,#3a86ff)}
+header h1{font-size:42px;margin:0}header p{opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;padding:20px;max-width:1000px;margin:auto}
+.card{background:#1e1e32;padding:20px;border-radius:16px;text-align:center;cursor:pointer;border:1px solid #333}
+.card:hover{transform:scale(1.03);border-color:#ff006e}
+.card span{font-size:45px}.card h3{margin:10px 0 5px}.card p{font-size:13px;color:#aaa}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:15px}
+.box{background:#1e1e32;width:100%;max-width:520px;border-radius:18px;padding:20px;max-height:90vh;overflow:auto}
+input{width:100%;padding:12px;border-radius:10px;border:0;margin:10px 0;font-size:15px}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(90deg,#ff006e,#8338ec);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+#barWrap{display:none;background:#333;height:14px;border-radius:20px;overflow:hidden;margin:12px 0}
+#bar{height:100%;width:0%;background:linear-gradient(90deg,#00ff88,#00c3ff);transition:width .3s}
+#pct{text-align:center;font-weight:700;display:none}
+img#aiImg{width:100%;border-radius:12px;margin-top:12px;display:none}
+a.dl{display:none;text-align:center;background:#00c853;color:#fff;padding:12px;border-radius:10px;text-decoration:none;margin-top:10px;font-weight:700}
+.close{float:right;cursor:pointer;font-size:22px}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>🎪 ToolMela</h1><p>All Free AI Tools - No Login | No Watermark | 100% Free</p></header>
+
+<div class="grid">
+<div class="card" onclick="openTool('img')"><span>🎨</span><h3>AI Image Generator</h3><p>ChatGPT jaisa image banao - Burj Khalifa, Cat, Anything</p></div>
+<div class="card" onclick="window.open('https://www.remove.bg','_blank')"><span>✂️</span><h3>Background Remover</h3><p>Photo ka background 1 sec me saaf karo</p></div>
+<div class="card" onclick="openTool('qr')"><span>📷</span><h3>QR Generator</h3><p>Link se QR Code banao</p></div>
+<div class="card" onclick="openTool('text')"><span>🗣️</span><h3>Text to Speech</h3><p>Likha hua text bol ke suno</p></div>
+<div class="card" onclick="openTool('pass')"><span>🔐</span><h3>Password Generator</h3><p>Strong Password banao</p></div>
+<div class="card" onclick="openTool('age')"><span>🎂</span><h3>Age Calculator</h3><p>Apni sahi Age nikalo</p></div>
+</div>
+
+<div class="modal" id="modal"><div class="box"><span class="close" onclick="closeM()">✖</span><div id="modalContent"></div></div></div>
+
+<footer>Made with ❤️ by ToolMela | © 2026 ToolMela</footer>
+
+<script>
+function openTool(t){
+ document.getElementById("modal").style.display="flex";
+ var c=document.getElementById("modalContent");
+ if(t=='img'){
+  c.innerHTML=`<h2>🎨 AI Image Generator</h2><p>English me likho - Example: Burj Khalifa in Dubai at sunset</p><input id="p" placeholder="Burj Khalifa in Dubai at sunset"><button onclick="genImg()">Generate Image ✨</button><div id="barWrap"><div id="bar"></div></div><div id="pct">0%</div><img id="aiImg"><a id="dl" class="dl" download="toolmela.png">⬇ Download Image</a>`;
+ }
+ if(t=='qr'){
+  c.innerHTML=`<h2>📷 QR Generator</h2><input id="q" placeholder="https://google.com"><button onclick="genQR()">Generate QR</button><div id="qrBox" style="text-align:center;margin-top:15px"></div>`;
+ }
+ if(t=='text'){
+  c.innerHTML=`<h2>🗣️ Text to Speech</h2><input id="t" placeholder="Hello, welcome to ToolMela"><button onclick="speak()">Speak 🔊</button>`;
+ }
+ if(t=='pass'){
+  c.innerHTML=`<h2>🔐 Password Generator</h2><input id="pw" readonly><button onclick="genPass()">Generate Strong Password</button>`;
+ }
+ if(t=='age'){
+  c.innerHTML=`<h2>🎂 Age Calculator</h2><input type="date" id="dob"><button onclick="calcAge()">Calculate Age</button><h3 id="ageRes"></h3>`;
+ }
+}
+function closeM(){document.getElementById("modal").style.display="none";}
+
+function genImg(){
+ var p=document.getElementById("p").value.trim()||"Burj Khalifa in Dubai at sunset";
+ // ChatGPT jaisa % loader
+ var bar=document.getElementById("bar"), wrap=document.getElementById("barWrap"), pct=document.getElementById("pct");
+ wrap.style.display="block"; pct.style.display="block";
+ var pr=0;
+ var timer=setInterval(function(){ pr+=Math.floor(Math.random()*12)+5; if(pr>=95) pr=95; bar.style.width=pr+"%"; pct.innerText=pr+"% Generating... ⏳"; },300);
+ var cleanP=p.replace(/create|make|generate|pic|picture|photo|please|banao/gi,"").trim();
+ var prompt=encodeURIComponent(cleanP+", high quality, photorealistic, detailed, 4k");
+ var url="https://image.pollinations.ai/prompt/"+prompt+"?width=1024&height=1024&seed="+Math.floor(Math.random()*999999)+"&model=flux&nologo=true";
+ var img=document.getElementById("aiImg");
+ img.onload=function(){ clearInterval(timer); bar.style.width="100%"; pct.innerText="100% Done ✅"; setTimeout(function(){wrap.style.display="none";pct.style.display="none";},1000); };
+ img.onerror=function(){ clearInterval(timer); pct.innerText="Server busy hai, 30 sec baad dobara try karo 🙏"; };
+ img.style.display="block"; img.src=url;
+ var d=document.getElementById("dl"); d.href=url; d.style.display="block";
+}
+function genQR(){ var q=document.getElementById("q").value||"https://toolmela.com"; document.getElementById("qrBox").innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(q)}">`; }
+function speak(){ var t=document.getElementById("t").value||"Hello welcome to ToolMela"; var u=new SpeechSynthesisUtterance(t); speechSynthesis.speak(u); }
+function genPass(){ var chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$!"; var s=""; for(var i=0;i<12;i++) s+=chars[Math.floor(Math.random()*chars.length)]; document.getElementById("pw").value=s; }
+function calcAge(){ var dob=new Date(document.getElementById("dob").value); var now=new Date(); var age=now.getFullYear()-dob.getFullYear(); document.getElementById("ageRes").innerText="Your Age: "+age+" Years 🎉"; }
+</script>
+</body>
+</html>
